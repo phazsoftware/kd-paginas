@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-Z3hArNPsUtfROGZ377PpH2hnB8KGsiGSkXcxoB0pAyk='; connect-src https://tvzjhohyigjwsioodjto.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-NhFV79AFJlVgcUhozuqttsWZVWVbol1oNyLTZsOT7Yc='; connect-src https://tvzjhohyigjwsioodjto.supabase.co">
 <meta name="robots" content="noindex">
 <title>Excluir sua conta do KD?</title>
 <style>
@@ -26,36 +26,39 @@ button:disabled { opacity:.45; cursor:default; }
 .error { color:var(--danger); font-weight:600; }
 [hidden] { display:none !important; }
 </style>
+<style>input[type=password] { width:100%; margin-top:4px; padding:12px; border:1px solid var(--line); border-radius:12px; font-size:1rem; background:#fff; }</style>
 <script src="supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O"></script>
 </head>
 <body>
 <main>
 <h1>Excluir sua conta do KD?</h1>
-<p class="note">Versão preliminar para a fase de testes. O texto final será revisado por um profissional jurídico antes do lançamento.</p>
-<p class="muted">Atualizado em 22/11/2026 · PHAZ Software</p>
+<p class="note">Versão preliminar para a fase de testes. O texto pode mudar antes do lançamento oficial.</p>
+<p class="muted">Atualizado em 11/12/2026 · PHAZ Software</p>
 <section>
 <h2>Pelo aplicativo</h2>
 <p>Abra o KD?, toque em Ajustes › Excluir minha conta, revise o que acontece em cada família, confirme com a sua senha e digite EXCLUIR.</p>
 </section>
 <section>
 <h2>Sem o aplicativo</h2>
-<p>Use o formulário abaixo. Enviamos um código de 6 dígitos ao e-mail da conta; só quem recebe o código consegue continuar. O código vale por pouco tempo e só pode ser usado uma vez. Nunca excluímos uma conta só porque alguém pediu por mensagem.</p>
+<p>Use o formulário abaixo, no navegador, sem instalar o aplicativo. Enviamos um código de 6 dígitos ao e-mail da conta; só quem recebe o código consegue continuar. O código vale por pouco tempo e só pode ser usado uma vez. Nunca excluímos uma conta só porque alguém pediu por mensagem.</p>
 </section>
 <section>
 <h2>O que é apagado</h2>
-<p>Seu perfil, suas preferências, seus objetos e suas fotos. Se só você participa de uma família, ela é apagada inteira. Nas outras famílias, você sai; os objetos compartilhados continuam com a família, e você escolhe se os privados e de pessoas selecionadas são apagados (o padrão) ou deixados com a família como compartilhados.</p>
+<p>Seu perfil, suas preferências e todos os objetos que você cadastrou, inclusive os compartilhados e os da Lixeira, com todas as fotos deles, mesmo as enviadas por outras pessoas. As fotos que você enviou a objetos de outras pessoas e a ambientes também são apagadas. Se só você participa de uma família, ela é apagada inteira. Os objetos compartilhados somem para a família e não podem ser recuperados.</p>
 </section>
 <section>
 <h2>O que fica</h2>
-<p>Nos registros da família, seu nome é trocado por &quot;Conta excluída&quot;. Guardamos só um comprovante sem dados pessoais, com a data e as quantidades apagadas. Se houver cópias de segurança, elas são substituídas automaticamente em até 7 dias.</p>
+<p>Os objetos cadastrados por outras pessoas continuam com a família. Nos registros da família, seu nome é trocado por &quot;Conta excluída&quot;. Guardamos só um comprovante sem dados pessoais, com a data e as quantidades apagadas. O banco de dados tem cópias de segurança automáticas: o que você apaga sai delas em até 7 dias. As fotos não entram nessas cópias.</p>
 </section>
 <section>
 <h2>Antes de excluir</h2>
-<p>Se você é a pessoa proprietária de uma família com outras pessoas, transfira a família pelo aplicativo antes. Dúvidas: o e-mail de privacidade (será informado antes do lançamento).</p>
+<p>Se você é a pessoa proprietária de uma família com outras pessoas, alguém precisa assumi-la antes. Você faz o pedido no formulário abaixo ou no aplicativo: escolhe a pessoa e confirma com a sua senha. Ela tem 7 dias para aceitar no aplicativo, e nada muda sem o aceite. Depois, volte e conclua a exclusão. Se ninguém puder assumir ou se tiver dúvidas, escreva para contato@phaz.com.br.</p>
 </section>
 
 <section id="form" aria-live="polite">
 <h2>Pedir a exclusão</h2>
+<p class="muted">O pedido é feito aqui, no navegador, sem instalar o aplicativo. Nada é apagado antes de você ver o resumo e confirmar.</p>
+<noscript><p class="error">Ative o JavaScript do navegador para pedir a exclusão por esta página.</p></noscript>
 <p id="not-configured" class="error" hidden>Esta página ainda não está configurada. Use o aplicativo.</p>
 <div id="step-email">
   <label for="email">E-mail da conta</label>
@@ -63,14 +66,28 @@ button:disabled { opacity:.45; cursor:default; }
   <button id="send-code">Enviar código</button>
 </div>
 <div id="step-code" hidden>
-  <p class="muted">Se houver uma conta com esse e-mail, enviamos um código de 6 dígitos. Ele vale por pouco tempo.</p>
+  <p class="muted">Se houver uma conta com esse e-mail, enviamos um código de 6 dígitos. Ele vale por pouco tempo. Se não chegar, confira o spam e espere um minuto antes de pedir outro.</p>
   <label for="code">Código</label>
   <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
   <button id="verify-code">Confirmar código</button>
+  <button id="again" class="quiet">Pedir outro código ou trocar o e-mail</button>
 </div>
 <div id="step-summary" hidden>
   <div id="families"></div>
-  <div id="choices"></div>
+  <p id="owner-help" class="note" hidden>Se ninguém puder assumir a família, ou se você não lembra a senha, escreva para <a href="mailto:contato@phaz.com.br">contato@phaz.com.br</a> a partir do e-mail da conta. Vamos confirmar que o pedido é seu e combinar com você como concluir a exclusão.</p>
+  <div id="left"></div>
+  <div id="what" class="card" hidden>
+    <strong>O que será apagado para sempre</strong>
+    <ul>
+      <li>Sua conta, seu perfil e suas preferências.</li>
+      <li>Todos os objetos que você cadastrou: privados, de pessoas selecionadas, compartilhados e os da Lixeira.</li>
+      <li>Todas as fotos desses objetos, mesmo as enviadas por outras pessoas.</li>
+      <li>As fotos que você enviou a objetos de outras pessoas e a ambientes.</li>
+      <li>As famílias em que só você participa, inteiras.</li>
+    </ul>
+    <p>Os objetos cadastrados por outras pessoas continuam com a família delas.</p>
+  </div>
+  <p id="shared-warning" class="card" hidden>Os objetos que você cadastrou são sempre apagados, inclusive os compartilhados. Eles somem para toda a família e não podem ser recuperados. Se a família precisar deles, combine antes quem vai cadastrá-los de novo.</p>
   <div id="confirm-box">
     <label for="word">Digite EXCLUIR para confirmar</label>
     <input id="word" type="text" autocapitalize="characters" maxlength="20">
@@ -96,8 +113,10 @@ button:disabled { opacity:.45; cursor:default; }
     $('not-configured').hidden = false; $('step-email').hidden = true; return;
   }
   var sb = window.supabase.createClient(URL_, KEY_, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
-  var email = '', summary = null, choices = {};
-  var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+  var email = '', summary = null;
+
+  /** Volta ao pedido do código: ele vale poucos minutos e, depois de começar, a exclusão encerra o acesso. */
+  function restart(text) { $('code').value = ''; $('word').value = ''; summary = null; show('step-email'); say(text); }
 
   function friendly(error, fallback) {
     return Promise.resolve(error && error.context && error.context.json ? error.context.json().catch(function () { return {}; }) : {})
@@ -109,10 +128,14 @@ button:disabled { opacity:.45; cursor:default; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Digite um e-mail válido.'); return; }
     say(''); $('send-code').disabled = true;
     // Nunca diz se a conta existe: a resposta é a mesma.
-    sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false } }).finally(function () {
-      $('send-code').disabled = false; show('step-code');
+    sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false } }).catch(function () { return { error: { status: 0 } }; }).then(function (r) {
+      $('send-code').disabled = false;
+      // Só a falta de conexão é dita: ela não revela nada sobre a conta.
+      if (r && r.error && r.error.status === 0) { say('Não foi possível falar com o servidor. Confira a internet e tente de novo.'); return; }
+      $('code').value = ''; show('step-code');
     });
   };
+  $('again').onclick = function () { restart(''); };
 
   $('verify-code').onclick = function () {
     var token = $('code').value.trim();
@@ -129,68 +152,122 @@ button:disabled { opacity:.45; cursor:default; }
     return sb.rpc('my_account_deletion').then(function (r) {
       if (r.data && r.data.in_progress) { show('step-resume'); return; }
       return sb.rpc('account_deletion_summary').then(function (s) {
-        if (s.error || !s.data) { say('Não foi possível montar o resumo. Tente de novo.'); return; }
-        summary = s.data; choices = {}; render(); show('step-summary');
+        // Sem "delete_all" (banco sem a regra nova), a página não sabe dizer o que seria apagado.
+        if (s.error || !s.data || !s.data.delete_all || !s.data.delete_all.left) { say('Não foi possível montar o resumo. Tente de novo.'); return; }
+        summary = s.data; render(); show('step-summary');
       });
     });
   }
 
   function line(f) {
-    if (f.action === 'blocked') return 'Você é a pessoa proprietária de ' + f.name + ', que tem outras pessoas. Transfira a família pelo aplicativo antes de excluir a conta.';
-    if (f.action === 'delete_family') return 'Só você participa de ' + f.name + '. A família será apagada inteira, com todas as fotos.';
-    return 'Você sai de ' + f.name + '.' + (f.shared_items > 0 ? ' ' + plural(f.shared_items, 'objeto compartilhado continua', 'objetos compartilhados continuam') + ' com a família.' : '');
+    if (f.action === 'blocked') return 'Você é a pessoa proprietária de ' + f.name + ', que tem outras pessoas. Antes de excluir a conta, outra pessoa precisa assumir a família.';
+    if (f.action === 'delete_family') return 'Só você participa de ' + f.name + '. A família será apagada inteira, com todos os imóveis, objetos e fotos.';
+    return 'Você sai de ' + f.name + '.';
   }
 
   function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
 
-  function render() {
-    var fam = $('families'); fam.replaceChildren();
-    (summary.families || []).forEach(function (f) { var c = el('div', null, 'card'); c.appendChild(el('strong', f.name)); c.appendChild(el('p', line(f), 'muted')); fam.appendChild(c); });
-    if (!summary.families || summary.families.length === 0) fam.appendChild(el('p', 'Você não participa de nenhuma família.', 'muted'));
-    var box = $('choices'); box.replaceChildren();
-    $('confirm-box').hidden = !!summary.blocked;
-    if (summary.blocked) { say('Transfira a família pelo aplicativo antes de excluir a conta.'); return; }
-    (summary.families || []).filter(function (f) { return f.action === 'leave' && f.choice_items && f.choice_items.length; }).forEach(function (f) {
-      choices[f.workspace_id] = { keep: false, ack: false };
-      var c = el('div', null, 'card');
-      c.appendChild(el('strong', f.name + ': ' + plural(f.choice_items.length, 'objeto privado ou de pessoas selecionadas', 'objetos privados ou de pessoas selecionadas')));
-      c.appendChild(el('p', f.choice_items.map(function (i) { return i.name; }).join(', '), 'muted'));
-      var ack = el('label', null, 'option'); var ackBox = document.createElement('input'); ackBox.type = 'checkbox';
-      ack.appendChild(ackBox); ack.appendChild(el('span', 'Entendo que esses objetos deixarão de ser privados e toda a família poderá vê-los.')); ack.hidden = true;
-      [['Apagar (padrão): os objetos e as fotos são apagados com a conta.', false], ['Deixar com a família: passam a ser compartilhados.', true]].forEach(function (o) {
-        var lab = el('label', null, 'option'); var radio = document.createElement('input');
-        radio.type = 'radio'; radio.name = 'c-' + f.workspace_id; radio.checked = !o[1];
-        radio.onchange = function () { choices[f.workspace_id] = { keep: o[1], ack: false }; ackBox.checked = false; ack.hidden = !o[1]; check(); };
-        lab.appendChild(radio); lab.appendChild(el('span', o[0])); c.appendChild(lab);
-      });
-      ackBox.onchange = function () { choices[f.workspace_id].ack = ackBox.checked; check(); };
-      c.appendChild(ack); box.appendChild(c);
+  function counts(box, c) {
+    [['Objetos cadastrados por você: ', c.items, '. Serão apagados com todas as fotos, inclusive os compartilhados e os da Lixeira.'],
+     ['Fotos de outras pessoas nesses objetos: ', c.others_photos, '. Também serão apagadas.'],
+     ['Fotos suas em objetos de outras pessoas e em ambientes: ', c.photos_elsewhere, '. Só as fotos serão apagadas.']].forEach(function (p) {
+      if (p[1] > 0) box.appendChild(el('p', p[0] + p[1] + p[2]));
     });
+    return c.items > 0;
+  }
+
+  function button(text, cls, run) { var b = el('button', text, cls); b.onclick = function () { b.disabled = true; say(''); Promise.resolve(run()).then(function () { b.disabled = false; }); }; return b; }
+
+  /**
+   * Dono de uma família com outras pessoas: pede aqui que alguém assuma a família. É o mesmo pedido do
+   * aplicativo (senha conferida pela função confirmar-senha, comprovante de uso único e aceite da outra
+   * pessoa em até 7 dias). Nada muda sem o aceite. A senha não fica guardada na página.
+   */
+  function transfer(card, f) {
+    var box = el('div'); card.appendChild(box);
+    var failed = function () { box.appendChild(el('p', 'Não foi possível abrir as opções desta família. Recarregue a página e tente de novo.', 'error')); };
+    var reload = button('Verificar de novo', 'quiet', load);
+    sb.rpc('family_transfer_status', { p_workspace_id: f.workspace_id }).then(function (r) {
+      if (r.error || !r.data) { failed(); return; }
+      if (r.data.pending) {
+        var until = new Date(r.data.expires_at).toLocaleDateString('pt-BR');
+        box.appendChild(el('p', 'Pedido enviado a ' + r.data.to_name + ', que precisa aceitar no aplicativo do KD? até ' + until + '. Até lá, nada muda. Depois do aceite, volte a esta página e conclua a exclusão.'));
+        box.appendChild(reload);
+        box.appendChild(button('Cancelar o pedido', 'quiet', function () {
+          return sb.rpc('cancel_family_transfer', { p_workspace_id: f.workspace_id }).then(function (c) { if (c.error) say('Não foi possível cancelar o pedido. Tente de novo.'); return load(); });
+        }));
+        return;
+      }
+      return sb.rpc('list_family_members', { p_workspace_id: f.workspace_id }).then(function (m) {
+        var people = (m.data || []).filter(function (p) { return p.role !== 'owner'; }), chosen = null;
+        if (m.error || !people.length) { failed(); return; }
+        box.appendChild(el('p', 'Escolha quem vai assumir a família. A pessoa recebe o pedido no aplicativo e tem 7 dias para aceitar. Nada muda sem o aceite.'));
+        people.forEach(function (p) {
+          var label = el('label', null, 'option'), radio = el('input');
+          radio.type = 'radio'; radio.name = 'to-' + f.workspace_id; radio.onchange = function () { chosen = p.user_id; };
+          label.appendChild(radio); label.appendChild(el('span', p.display_name + (p.email ? ' (' + p.email + ')' : ''))); box.appendChild(label);
+        });
+        var passLabel = el('label', 'Sua senha do KD?'), pass = el('input');
+        pass.type = 'password'; pass.autocomplete = 'current-password'; pass.maxLength = 256;
+        passLabel.appendChild(pass); box.appendChild(passLabel);
+        box.appendChild(button('Pedir que assuma a família', '', function () {
+          var typed = pass.value; pass.value = '';
+          if (!chosen) { say('Escolha quem vai assumir a família.'); return; }
+          if (!typed) { say('Digite a sua senha.'); return; }
+          return sb.functions.invoke('confirmar-senha', { body: { workspace_id: f.workspace_id, password: typed } }).then(function (c) {
+            if (c.error || !c.data || !c.data.proof) return friendly(c.error, 'Não foi possível confirmar a senha. Tente de novo.').then(say);
+            return sb.rpc('request_family_transfer', { p_workspace_id: f.workspace_id, p_user_id: chosen, p_proof: c.data.proof }).then(function (t) {
+              var known = { KD011: 'Esta pessoa está saindo da família. Escolha outra.', '22023': 'Esta pessoa ainda não confirmou o e-mail da conta. Escolha outra.', '23505': 'Já existe um pedido de transferência nesta família.' };
+              return load().then(function () { if (t.error) say(known[t.error.code] || 'Não foi possível enviar o pedido. Tente de novo.'); });
+            });
+          });
+        }));
+      });
+    });
+  }
+
+  function render() {
+    var all = summary.delete_all, warn = false;
+    var fam = $('families'); fam.replaceChildren();
+    var help = $('owner-help'); help.hidden = !summary.blocked;
+    (summary.families || []).forEach(function (f) { var c = el('div', null, 'card'); c.appendChild(el('strong', f.name)); c.appendChild(el('p', line(f), 'muted'));
+      if (f.action === 'leave' && all.families[f.workspace_id] && counts(c, all.families[f.workspace_id])) warn = true;
+      if (f.action === 'blocked') transfer(c, f);
+      fam.appendChild(c); });
+    if (!summary.families || summary.families.length === 0) fam.appendChild(el('p', 'Você não participa de nenhuma família.', 'muted'));
+    var left = $('left'); left.replaceChildren();
+    var lc = el('div', null, 'card'); lc.appendChild(el('strong', 'Famílias que você já deixou'));
+    if (counts(lc, all.left)) warn = true;
+    if (lc.childNodes.length > 1) left.appendChild(lc);
+    $('shared-warning').hidden = !warn || !!summary.blocked;
+    $('what').hidden = !!summary.blocked;
+    $('confirm-box').hidden = !!summary.blocked;
+    if (summary.blocked) return;
     check();
   }
 
   function check() {
     var ok = !summary.blocked && $('word').value.trim().toUpperCase() === 'EXCLUIR';
-    Object.keys(choices).forEach(function (k) { if (choices[k].keep && !choices[k].ack) ok = false; });
     $('delete').disabled = !ok;
   }
   $('word').oninput = check;
 
   function finish(r) {
     if (r.error) return friendly(r.error, 'Não foi possível excluir a conta agora. Tente de novo.').then(function (t) {
+      var status = r.error.context && r.error.context.status;
+      if (status === 401) { restart('Confirme de novo que a conta é sua: peça outro código.'); return; }
       say(t);
-      if (r.error.context && (r.error.context.status === 409 || r.error.context.status === 400)) { $('word').value = ''; return load(); }
+      if (status === 409 || status === 400) { $('word').value = ''; return load(); }
+      if (summary) check();
     });
     if (r.data && r.data.status === 'deleted') { sb.auth.signOut({ scope: 'local' }); show('step-done'); say(''); return; }
     show('step-resume'); say((r.data && r.data.message) || 'A exclusão começou e falta terminar.');
   }
 
   $('delete').onclick = function () {
-    if (!window.confirm('Excluir a conta? Esta ação não pode ser desfeita.')) return;
-    var payload = {};
-    Object.keys(choices).forEach(function (k) { payload[k] = choices[k].keep ? { keep: true, ack: choices[k].ack } : { keep: false }; });
+    if (!window.confirm('Excluir a conta? Sua conta e tudo o que você cadastrou, inclusive os objetos compartilhados e as fotos, serão apagados. Esta ação não pode ser desfeita.')) return;
     $('delete').disabled = true; say('');
-    sb.functions.invoke('excluir-conta', { body: { action: 'delete', fingerprint: summary.fingerprint, choices: payload } }).then(finish);
+    sb.functions.invoke('excluir-conta', { body: { action: 'delete', mode: 'delete_all', fingerprint: summary.delete_all.fingerprint } }).then(finish);
   };
 
   $('resume').onclick = function () {
