@@ -3,41 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
-<title>KD? · PHAZ Software</title>
+<title>KD? · Onde está cada coisa da sua casa</title>
+<meta name="description" content="Anote onde guarda cada objeto da casa, com fotos, e encontre tudo em segundos.">
+<link rel="icon" href="imagens/icone.png">
 <style>
-:root { --forest:#0B3B39; --cream:#FBF6EC; --surface:#FFFDF9; --ink:#14302D; --muted:#566A64; --line:#E8E3D7; --danger:#B3402E; --sage:#EDF2E8; }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width:720px; margin:0 auto; padding:24px 16px 48px; display:grid; gap:16px; }
-h1 { font-size:1.6rem; margin:8px 0 0; color:var(--forest); }
-h2 { font-size:1.1rem; margin:0 0 4px; }
-section, .card { background:var(--surface); border-radius:16px; padding:16px; border:1px solid var(--line); }
-.note { background:var(--sage); border-radius:12px; padding:12px; font-size:.9rem; }
-.muted { color:var(--muted); font-size:.9rem; }
-label { display:block; font-weight:600; margin:12px 0 4px; }
-input[type=email], input[type=text] { width:100%; padding:12px; border:1px solid var(--line); border-radius:12px; font-size:1rem; background:#fff; }
-button { margin-top:12px; width:100%; min-height:48px; border:0; border-radius:12px; font-weight:700; font-size:1rem; background:var(--forest); color:#fff; cursor:pointer; }
-button.danger { background:var(--danger); }
-button.quiet { background:var(--sage); color:var(--forest); }
-button:disabled { opacity:.45; cursor:default; }
-.option { display:flex; gap:8px; align-items:flex-start; padding:8px 0; }
-.error { color:var(--danger); font-weight:600; }
-[hidden] { display:none !important; }
+:root { --forest:#0B3B39; --deep:#011C1E; --cream:#FBF6EC; --surface:#FFFDF9; --ink:#14302D; --muted:#566A64; --line:#E8E3D7; --sage:#EDF2E8; --orange:#FE9A03; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--cream); color:var(--ink); font:17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color:var(--forest); }
+.hero { background:linear-gradient(160deg, #0E4A47 0%, var(--forest) 45%, var(--deep) 100%); color:var(--cream); border-radius:0 0 32px 32px; }
+.wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+.top { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
+.brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:1.3rem; color:var(--cream); text-decoration:none; }
+.brand img { width:48px; height:48px; border-radius:12px; }
+.lang { color:var(--cream); font-weight:600; text-decoration:none; border:1px solid rgba(251,246,236,.35); border-radius:999px; padding:6px 14px; font-size:.9rem; }
+.hero-body { padding:28px 0 48px; display:grid; gap:18px; max-width:640px; }
+.hero h1 { font-size:clamp(2rem, 6vw, 3.1rem); line-height:1.1; margin:0; }
+.hero h1::after { content:""; display:block; width:72px; height:6px; border-radius:3px; background:var(--orange); margin-top:16px; }
+.hero p { margin:0; font-size:1.1rem; color:#DCE7E2; }
+.store { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border-radius:14px; background:var(--orange); color:#1B1200; font-weight:800; text-decoration:none; width:fit-content; }
+.store.soon { background:rgba(251,246,236,.12); color:var(--cream); border:1px dashed rgba(251,246,236,.5); }
+.small { font-size:.9rem; color:#B9CCC5; }
+main { display:grid; grid-template-columns:minmax(0, 1fr); gap:40px; padding:40px 0 24px; }
+h2 { color:var(--forest); font-size:1.5rem; margin:0 0 16px; }
+.grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:20px; }
+.card h3 { margin:0 0 6px; font-size:1.1rem; color:var(--forest); }
+.card p { margin:0; color:var(--muted); }
+.shots { display:flex; gap:16px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; }
+.shots img { width:240px; height:auto; flex:0 0 auto; border-radius:22px; border:6px solid var(--deep); box-shadow:0 10px 24px rgba(1,28,30,.18); scroll-snap-align:start; }
+.two { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.age { font-weight:700; }
+footer { border-top:1px solid var(--line); padding:24px 0 40px; color:var(--muted); font-size:.92rem; }
+footer ul { list-style:none; padding:0; margin:0 0 12px; display:flex; flex-wrap:wrap; gap:8px 20px; }
+footer p { margin:4px 0; }
 </style>
 </head>
 <body>
+<header class="hero">
+<div class="wrap">
+<nav class="top">
+<a class="brand" href="index.html"><img src="imagens/icone.png" width="192" height="192" alt="">KD?</a>
+<a class="lang" href="en.html" hreflang="en">English</a>
+</nav>
+<div class="hero-body">
+<h1>Onde está cada coisa da sua casa</h1>
+<p>Anote onde guarda cada objeto, com foto e lugar, e encontre tudo em segundos. Sozinho ou com quem mora com você.</p>
+<span class="store soon">Em breve no Google Play</span>
+<span class="small">Primeiro no Android. iPhone depois.</span>
+</div>
+</div>
+</header>
+<div class="wrap">
 <main>
-<h1>KD?</h1>
-<p class="note">Versão preliminar para a fase de testes. O texto pode mudar antes do lançamento oficial.</p>
+<section aria-label="KD?">
+<div class="grid">
+<div class="card"><h3>Guarde em poucos toques</h3><p>Nome, até 3 fotos, ambiente e o local específico, como &quot;segunda gaveta&quot; ou &quot;caixa azul&quot;. Use a câmera do app ou fotos da galeria.</p></div>
+<div class="card"><h3>Encontre em segundos</h3><p>Busque pelo nome, pelo local ou pela categoria e veja a foto e o caminho completo: imóvel, ambiente e local.</p></div>
+<div class="card"><h3>Organize do seu jeito</h3><p>Vários imóveis, ambientes com ícone ou foto, objetos movidos de uma vez, histórico de cada objeto e Lixeira para desfazer.</p></div>
+<div class="card"><h3>Use em família</h3><p>Convide quem mora com você por código ou QR Code. Escolha o que cada pessoa vê e mantenha objetos privados só seus.</p></div>
+</div>
+</section>
 <section>
+<h2>Veja como é</h2>
+<div class="shots">
+<img src="imagens/pt-02-busca.jpg" width="540" height="960" alt="Busca por chave mostrando a Chave reserva do carro, no Escritório, na Gaveta da escrivaninha" loading="lazy">
+<img src="imagens/pt-03-objeto.jpg" width="540" height="960" alt="Detalhe do objeto Chave reserva do carro, com foto e o local onde está" loading="lazy">
+<img src="imagens/pt-06-recentes.jpg" width="540" height="960" alt="Lista de objetos atualizados recentemente, com fotos" loading="lazy">
+</div>
+</section>
+<section class="two">
+<div class="card"><h3>Planos</h3><p>Três planos: Gratuito, Premium Individual e Premium Familiar. O que cada um inclui está no app, em Ajustes › Seu plano. Dá para experimentar o Premium sem cartão e sem cobrança no fim do teste. As assinaturas são feitas e canceladas no Google Play.</p></div>
+<div class="card"><h3>Privacidade</h3><p>Suas fotos e dados não são vendidos nem usados para anúncios, e o app não tem anúncios. Objetos privados aparecem só para você.</p><p class="age">Para maiores de 18 anos.</p></div>
+</section>
+</main>
+<footer>
 <ul>
 <li><a href="privacidade.html">Política de Privacidade</a></li>
 <li><a href="termos.html">Termos de Uso</a></li>
-<li><a href="excluir-conta.html">Excluir sua conta do KD?</a></li>
+<li><a href="excluir-conta.html">Excluir sua conta</a></li>
+<li>Contato: <a href="mailto:contato@phaz.com.br">contato@phaz.com.br</a></li>
 </ul>
-</section>
-</main>
+<p>Feito no Brasil pela PHAZ Software.</p>
+<p>PHAZ SOFTWARE LTDA · CNPJ 70.392.179/0001-55 · Belo Horizonte/MG</p>
+</footer>
+</div>
 </body>
 </html>

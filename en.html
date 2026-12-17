@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>KD? · Where everything in your home is</title>
+<meta name="description" content="Note where each thing in your home is kept, with photos, and find it fast.">
+<link rel="icon" href="imagens/icone.png">
+<style>
+:root { --forest:#0B3B39; --deep:#011C1E; --cream:#FBF6EC; --surface:#FFFDF9; --ink:#14302D; --muted:#566A64; --line:#E8E3D7; --sage:#EDF2E8; --orange:#FE9A03; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--cream); color:var(--ink); font:17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color:var(--forest); }
+.hero { background:linear-gradient(160deg, #0E4A47 0%, var(--forest) 45%, var(--deep) 100%); color:var(--cream); border-radius:0 0 32px 32px; }
+.wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+.top { display:flex; justify-content:space-between; align-items:center; padding:18px 0; }
+.brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:1.3rem; color:var(--cream); text-decoration:none; }
+.brand img { width:48px; height:48px; border-radius:12px; }
+.lang { color:var(--cream); font-weight:600; text-decoration:none; border:1px solid rgba(251,246,236,.35); border-radius:999px; padding:6px 14px; font-size:.9rem; }
+.hero-body { padding:28px 0 48px; display:grid; gap:18px; max-width:640px; }
+.hero h1 { font-size:clamp(2rem, 6vw, 3.1rem); line-height:1.1; margin:0; }
+.hero h1::after { content:""; display:block; width:72px; height:6px; border-radius:3px; background:var(--orange); margin-top:16px; }
+.hero p { margin:0; font-size:1.1rem; color:#DCE7E2; }
+.store { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 24px; border-radius:14px; background:var(--orange); color:#1B1200; font-weight:800; text-decoration:none; width:fit-content; }
+.store.soon { background:rgba(251,246,236,.12); color:var(--cream); border:1px dashed rgba(251,246,236,.5); }
+.small { font-size:.9rem; color:#B9CCC5; }
+main { display:grid; grid-template-columns:minmax(0, 1fr); gap:40px; padding:40px 0 24px; }
+h2 { color:var(--forest); font-size:1.5rem; margin:0 0 16px; }
+.grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(min(210px, 100%), 1fr)); }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:20px; }
+.card h3 { margin:0 0 6px; font-size:1.1rem; color:var(--forest); }
+.card p { margin:0; color:var(--muted); }
+.shots { display:flex; gap:16px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; }
+.shots img { width:240px; height:auto; flex:0 0 auto; border-radius:22px; border:6px solid var(--deep); box-shadow:0 10px 24px rgba(1,28,30,.18); scroll-snap-align:start; }
+.two { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.age { font-weight:700; }
+footer { border-top:1px solid var(--line); padding:24px 0 40px; color:var(--muted); font-size:.92rem; }
+footer ul { list-style:none; padding:0; margin:0 0 12px; display:flex; flex-wrap:wrap; gap:8px 20px; }
+footer p { margin:4px 0; }
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<nav class="top">
+<a class="brand" href="en.html"><img src="imagens/icone.png" width="192" height="192" alt="">KD?</a>
+<a class="lang" href="index.html" hreflang="pt-BR">Português</a>
+</nav>
+<div class="hero-body">
+<h1>Where everything in your home is</h1>
+<p>Note where each thing is kept, with a photo and its spot, and find it in seconds. On your own or with the people you live with.</p>
+<span class="store soon">Coming soon to Google Play</span>
+<span class="small">Android first. iPhone later.</span>
+</div>
+</div>
+</header>
+<div class="wrap">
+<main>
+<section aria-label="KD?">
+<div class="grid">
+<div class="card"><h3>Save it in a few taps</h3><p>Name, up to 3 photos, room and the exact spot, like &quot;second drawer&quot; or &quot;blue box&quot;. Use the app&#39;s camera or photos from your gallery.</p></div>
+<div class="card"><h3>Find it in seconds</h3><p>Search by name, spot or category and see the photo and the full path: home, room and spot.</p></div>
+<div class="card"><h3>Organize your way</h3><p>Several homes, rooms with an icon or a photo, move items in bulk, history for each item and a Trash to undo.</p></div>
+<div class="card"><h3>Share with your family</h3><p>Invite the people you live with by code or QR code. Choose what each person sees and keep private items just for you.</p></div>
+</div>
+</section>
+<section>
+<h2>Take a look</h2>
+<div class="shots">
+<img src="imagens/en-02-busca.jpg" width="540" height="960" alt="Search for key showing the Spare car key, in the Office, in the Desk drawer" loading="lazy">
+<img src="imagens/en-03-objeto.jpg" width="540" height="960" alt="Details of the Spare car key item, with a photo and where it is" loading="lazy">
+<img src="imagens/en-06-recentes.jpg" width="540" height="960" alt="List of recently updated items, with photos" loading="lazy">
+</div>
+</section>
+<section class="two">
+<div class="card"><h3>Plans</h3><p>Three plans: Free, Premium Individual and Premium Family. What each one includes is in the app, under Settings › Your plan. You can try Premium with no card and no charge when the trial ends. Subscriptions are bought and cancelled in Google Play.</p></div>
+<div class="card"><h3>Privacy</h3><p>Your photos and data are not sold or used for ads, and the app has no ads. Private items are visible only to you.</p><p class="age">For people aged 18 and over.</p></div>
+</section>
+</main>
+<footer>
+<ul>
+<li><a href="privacidade.html">Privacy Policy (Portuguese)</a></li>
+<li><a href="termos.html">Terms of Use (Portuguese)</a></li>
+<li><a href="excluir-conta.html">Delete your account (Portuguese)</a></li>
+<li>Contact: <a href="mailto:contato@phaz.com.br">contato@phaz.com.br</a></li>
+</ul>
+<p>Made in Brazil by PHAZ Software.</p>
+<p>PHAZ SOFTWARE LTDA · CNPJ 70.392.179/0001-55 · Belo Horizonte/MG</p>
+</footer>
+</div>
+</body>
+</html>
