@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; script-src 'self' 'sha256-OsYlsd4tCEhs/h/Mr0Sj9l05QOO36kYDvXbr40wL23M='; connect-src https://tvzjhohyigjwsioodjto.supabase.co">
+<meta name="robots" content="noindex">
+<title>Delete your KD? account</title>
+<style>
+:root { --forest:#0B3B39; --cream:#FBF6EC; --surface:#FFFDF9; --ink:#14302D; --muted:#566A64; --line:#E8E3D7; --danger:#B3402E; --sage:#EDF2E8; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--cream); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width:720px; margin:0 auto; padding:24px 16px 48px; display:grid; gap:16px; }
+h1 { font-size:1.6rem; margin:8px 0 0; color:var(--forest); }
+h2 { font-size:1.1rem; margin:0 0 4px; }
+section, .card { background:var(--surface); border-radius:16px; padding:16px; border:1px solid var(--line); }
+.note { background:var(--sage); border-radius:12px; padding:12px; font-size:.9rem; }
+.muted { color:var(--muted); font-size:.9rem; }
+label { display:block; font-weight:600; margin:12px 0 4px; }
+input[type=email], input[type=text] { width:100%; padding:12px; border:1px solid var(--line); border-radius:12px; font-size:1rem; background:#fff; }
+button { margin-top:12px; width:100%; min-height:48px; border:0; border-radius:12px; font-weight:700; font-size:1rem; background:var(--forest); color:#fff; cursor:pointer; }
+button.danger { background:var(--danger); }
+button.quiet { background:var(--sage); color:var(--forest); }
+button:disabled { opacity:.45; cursor:default; }
+.option { display:flex; gap:8px; align-items:flex-start; padding:8px 0; }
+.error { color:var(--danger); font-weight:600; }
+[hidden] { display:none !important; }
+</style>
+<style>input[type=password] { width:100%; margin-top:4px; padding:12px; border:1px solid var(--line); border-radius:12px; font-size:1rem; background:#fff; }</style>
+<script src="supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O"></script>
+</head>
+<body>
+<main>
+<p class="muted"><a href="excluir-conta.html" hreflang="pt-BR" lang="pt-BR">Português</a></p>
+<h1>Delete your KD? account</h1>
+<p class="note">Preliminary version for the testing phase. The text may change before the official launch. This is a translation of the Portuguese version.</p>
+<p class="muted">Updated 12/13/2026 · PHAZ Software</p>
+<section>
+<h2>In the app</h2>
+<p>Open KD?, tap Settings › Delete my account, review what happens in each family, confirm with your password and type DELETE.</p>
+</section>
+<section>
+<h2>Without the app</h2>
+<p>Use the form below, in your browser, without installing the app. We send a 6-digit code to the account&#39;s email; only the person who receives the code can continue. The code is valid for a short time and can only be used once. We never delete an account just because someone asked by message.</p>
+</section>
+<section>
+<h2>What is deleted</h2>
+<p>Your profile, your preferences and all the items you added, including shared ones and those in the Trash, with all their photos, even photos added by other people. Photos you added to other people&#39;s items and to rooms are also deleted. If you&#39;re the only member of a family, the whole family is deleted. Shared items disappear for the family and can&#39;t be recovered.</p>
+</section>
+<section>
+<h2>What stays</h2>
+<p>Items added by other people stay with the family. In the family&#39;s records, your name is replaced by &quot;Deleted account&quot;. We keep a receipt with no personal data, with the date and the amounts deleted, and, for up to 30 days, an internal code for the account and its families, with no name or email, used only to repeat the deletion if a database backup is restored. The database has automatic backups: what you delete leaves them within 7 days. Photos also have encrypted backups; the maximum time a deleted photo stays in them will be stated in the Privacy Policy.</p>
+</section>
+<section>
+<h2>Before deleting</h2>
+<p>If you own a family with other people, someone needs to take it over first. You make the request in the form below or in the app: choose the person and confirm with your password. They have 7 days to accept in the app, and nothing changes without their acceptance. Then come back and finish the deletion. If no one can take over, or if you have questions, write to contato@phaz.com.br.</p>
+</section>
+
+<section id="form" aria-live="polite">
+<h2>Request deletion</h2>
+<p class="muted">The request is made here, in your browser, without installing the app. Nothing is deleted before you see the summary and confirm.</p>
+<noscript><p class="error">Turn on JavaScript in your browser to request deletion on this page.</p></noscript>
+<p id="not-configured" class="error" hidden>This page isn't set up yet. Use the app.</p>
+<div id="step-email">
+  <label for="email">Account's email</label>
+  <input id="email" type="email" autocomplete="email" maxlength="254">
+  <button id="send-code">Send code</button>
+</div>
+<div id="step-code" hidden>
+  <p class="muted">If there's an account with this email, we sent a 6-digit code. It's valid for a short time. If it doesn't arrive, check your spam folder and wait a minute before asking for another one.</p>
+  <label for="code">Code</label>
+  <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+  <button id="verify-code">Confirm code</button>
+  <button id="again" class="quiet">Ask for another code or change the email</button>
+</div>
+<div id="step-summary" hidden>
+  <div id="families"></div>
+  <p id="owner-help" class="note" hidden>If no one can take over the family, or if you don't remember your password, write to <a href="mailto:contato@phaz.com.br">contato@phaz.com.br</a> from the account's email. We'll confirm that the request is yours and agree with you on how to finish the deletion.</p>
+  <div id="left"></div>
+  <div id="what" class="card" hidden>
+    <strong>What will be deleted forever</strong>
+    <ul>
+      <li>Your account, your profile and your preferences.</li>
+      <li>All the items you added: private, for selected people, shared and those in the Trash.</li>
+      <li>All the photos of these items, even photos added by other people.</li>
+      <li>Photos you added to other people's items and to rooms.</li>
+      <li>Families where you're the only member, entirely.</li>
+    </ul>
+    <p>Items added by other people stay with their family.</p>
+  </div>
+  <p id="shared-warning" class="card" hidden>The items you added are always deleted, including shared ones. They disappear for the whole family and can't be recovered. If the family needs them, agree beforehand on who will add them again.</p>
+  <div id="confirm-box">
+    <label for="word">Type DELETE to confirm</label>
+    <input id="word" type="text" autocapitalize="characters" maxlength="20">
+    <button id="delete" class="danger" disabled>Delete account permanently</button>
+  </div>
+</div>
+<div id="step-resume" hidden>
+  <p>Your deletion has started and isn't finished yet.</p>
+  <button id="resume" class="danger">Finish now</button>
+</div>
+<div id="step-done" hidden>
+  <p><strong>Your account was deleted.</strong> Your data was deleted.</p>
+</div>
+<p id="message" class="error" role="alert"></p>
+</section>
+<script>
+(function () {
+  var URL_ = "https://tvzjhohyigjwsioodjto.supabase.co", KEY_ = "sb_publishable_QF-PR32bFQO-7N4C2OPJTw_w6naz62i";
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (id) { ['step-email','step-code','step-summary','step-resume','step-done'].forEach(function (s) { $(s).hidden = s !== id; }); };
+  var say = function (text) { $('message').textContent = text || ''; };
+  if (URL_.indexOf('__KD_') === 0 || KEY_.indexOf('__KD_') === 0 || !window.supabase) {
+    $('not-configured').hidden = false; $('step-email').hidden = true; return;
+  }
+  var sb = window.supabase.createClient(URL_, KEY_, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+  var email = '', summary = null;
+  var SERVER = {"Não foi possível excluir a conta agora. Tente de novo em alguns minutos.":"Couldn't delete the account right now. Try again in a few minutes.","Entre na sua conta de novo.":"Sign in to your account again.","Senha incorreta.":"Incorrect password.","Muitas tentativas. Aguarde alguns minutos e tente de novo.":"Too many attempts. Wait a few minutes and try again.","Confirme sua identidade de novo: digite a senha ou peça um novo código.":"Confirm your identity again: enter your password or ask for a new code.","Sua exclusão está em andamento. Ela será concluída em breve.":"Your deletion is in progress. It will be finished soon.","Esta versão do KD? não exclui mais contas. Feche e abra o app para atualizar ou use a página kd.phaz.com.br/excluir-conta.html.":"This version of KD? no longer deletes accounts. Close and reopen the app to update, or use the page kd.phaz.com.br/delete-account.html.","Transfira a família antes de excluir a conta.":"Transfer the family before deleting the account.","O resumo mudou. Revise e confirme de novo.":"The summary changed. Review it and confirm again.","Escolha o destino dos seus objetos privados e de pessoas selecionadas.":"Choose where your private and selected-people items go.","Confirme que esses objetos passarão a ser compartilhados com a família.":"Confirm that these items will become shared with the family.","Método não permitido.":"Method not allowed.","Pedido inválido.":"Invalid request.","Nenhuma exclusão em andamento.":"No deletion in progress.","Não foi possível confirmar a senha. Tente de novo.":"Couldn't confirm the password. Try again."};
+
+  /** Volta ao pedido do código: ele vale poucos minutos e, depois de começar, a exclusão encerra o acesso. */
+  function restart(text) { $('code').value = ''; $('word').value = ''; summary = null; show('step-email'); say(text); }
+
+  function friendly(error, fallback) {
+    return Promise.resolve(error && error.context && error.context.json ? error.context.json().catch(function () { return {}; }) : {})
+      .then(function (body) { var t = body && body.error; return typeof t === 'string' && Object.prototype.hasOwnProperty.call(SERVER, t) ? SERVER[t] : fallback; });
+  }
+
+  $('send-code').onclick = function () {
+    email = $('email').value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Enter a valid email.'); return; }
+    say(''); $('send-code').disabled = true;
+    // Nunca diz se a conta existe: a resposta é a mesma.
+    sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false } }).catch(function () { return { error: { status: 0 } }; }).then(function (r) {
+      $('send-code').disabled = false;
+      // Só a falta de conexão é dita: ela não revela nada sobre a conta.
+      if (r && r.error && r.error.status === 0) { say('Couldn\'t reach the server. Check your internet connection and try again.'); return; }
+      $('code').value = ''; show('step-code');
+    });
+  };
+  $('again').onclick = function () { restart(''); };
+
+  $('verify-code').onclick = function () {
+    var token = $('code').value.trim();
+    if (!/^\d{6}$/.test(token)) { say('Enter the 6 digits of the code.'); return; }
+    say(''); $('verify-code').disabled = true;
+    sb.auth.verifyOtp({ email: email, token: token, type: 'email' }).then(function (r) {
+      $('verify-code').disabled = false;
+      if (r.error || !r.data.session) { say('Wrong or expired code. Ask for another one.'); return; }
+      return load();
+    });
+  };
+
+  function load() {
+    return sb.rpc('my_account_deletion').then(function (r) {
+      if (r.data && r.data.in_progress) { show('step-resume'); return; }
+      return sb.rpc('account_deletion_summary').then(function (s) {
+        // Sem "delete_all" (banco sem a regra nova), a página não sabe dizer o que seria apagado.
+        if (s.error || !s.data || !s.data.delete_all || !s.data.delete_all.left) { say('Couldn\'t put the summary together. Try again.'); return; }
+        summary = s.data; render(); show('step-summary');
+      });
+    });
+  }
+
+  function line(f) {
+    if (f.action === 'blocked') return 'You own ' + f.name + ', which has other people. Before deleting your account, someone else needs to take over the family.';
+    if (f.action === 'delete_family') return 'You\'re the only member of ' + f.name + '. The whole family will be deleted, with all its properties, items and photos.';
+    return 'You leave ' + f.name + '.';
+  }
+
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+
+  function counts(box, c) {
+    [['Items you added: ', c.items, '. They will be deleted with all their photos, including shared ones and those in the Trash.'],
+     ['Other people\'s photos on these items: ', c.others_photos, '. They will also be deleted.'],
+     ['Your photos on other people\'s items and on rooms: ', c.photos_elsewhere, '. Only the photos will be deleted.']].forEach(function (p) {
+      if (p[1] > 0) box.appendChild(el('p', p[0] + p[1] + p[2]));
+    });
+    return c.items > 0;
+  }
+
+  function button(text, cls, run) { var b = el('button', text, cls); b.onclick = function () { b.disabled = true; say(''); Promise.resolve(run()).then(function () { b.disabled = false; }); }; return b; }
+
+  /**
+   * Dono de uma família com outras pessoas: pede aqui que alguém assuma a família. É o mesmo pedido do
+   * aplicativo (senha conferida pela função confirmar-senha, comprovante de uso único e aceite da outra
+   * pessoa em até 7 dias). Nada muda sem o aceite. A senha não fica guardada na página.
+   */
+  function transfer(card, f) {
+    var box = el('div'); card.appendChild(box);
+    var failed = function () { box.appendChild(el('p', 'Couldn\'t open the options for this family. Reload the page and try again.', 'error')); };
+    var reload = button('Check again', 'quiet', load);
+    sb.rpc('family_transfer_status', { p_workspace_id: f.workspace_id }).then(function (r) {
+      if (r.error || !r.data) { failed(); return; }
+      if (r.data.pending) {
+        var until = new Date(r.data.expires_at).toLocaleDateString('en');
+        box.appendChild(el('p', 'Request sent to ' + r.data.to_name + ', who needs to accept it in the KD? app by ' + until + '. Until then, nothing changes. After they accept, come back to this page and finish the deletion.'));
+        box.appendChild(reload);
+        box.appendChild(button('Cancel the request', 'quiet', function () {
+          return sb.rpc('cancel_family_transfer', { p_workspace_id: f.workspace_id }).then(function (c) { if (c.error) say('Couldn\'t cancel the request. Try again.'); return load(); });
+        }));
+        return;
+      }
+      return sb.rpc('list_family_members', { p_workspace_id: f.workspace_id }).then(function (m) {
+        var people = (m.data || []).filter(function (p) { return p.role !== 'owner'; }), chosen = null;
+        if (m.error || !people.length) { failed(); return; }
+        box.appendChild(el('p', 'Choose who will take over the family. They get the request in the app and have 7 days to accept. Nothing changes without their acceptance.'));
+        people.forEach(function (p) {
+          var label = el('label', null, 'option'), radio = el('input');
+          radio.type = 'radio'; radio.name = 'to-' + f.workspace_id; radio.onchange = function () { chosen = p.user_id; };
+          label.appendChild(radio); label.appendChild(el('span', p.display_name + (p.email ? ' (' + p.email + ')' : ''))); box.appendChild(label);
+        });
+        var passLabel = el('label', 'Your KD? password'), pass = el('input');
+        pass.type = 'password'; pass.autocomplete = 'current-password'; pass.maxLength = 256;
+        passLabel.appendChild(pass); box.appendChild(passLabel);
+        box.appendChild(button('Ask them to take over the family', '', function () {
+          var typed = pass.value; pass.value = '';
+          if (!chosen) { say('Choose who will take over the family.'); return; }
+          if (!typed) { say('Enter your password.'); return; }
+          return sb.functions.invoke('confirmar-senha', { body: { workspace_id: f.workspace_id, password: typed } }).then(function (c) {
+            if (c.error || !c.data || !c.data.proof) return friendly(c.error, 'Couldn\'t confirm the password. Try again.').then(say);
+            return sb.rpc('request_family_transfer', { p_workspace_id: f.workspace_id, p_user_id: chosen, p_proof: c.data.proof }).then(function (t) {
+              var known = { KD011: 'This person is leaving the family. Choose someone else.', '22023': 'This person hasn\'t confirmed their account\'s email yet. Choose someone else.', '23505': 'There is already a transfer request in this family.' };
+              return load().then(function () { if (t.error) say(known[t.error.code] || 'Couldn\'t send the request. Try again.'); });
+            });
+          });
+        }));
+      });
+    });
+  }
+
+  function render() {
+    var all = summary.delete_all, warn = false;
+    var fam = $('families'); fam.replaceChildren();
+    var help = $('owner-help'); help.hidden = !summary.blocked;
+    (summary.families || []).forEach(function (f) { var c = el('div', null, 'card'); c.appendChild(el('strong', f.name)); c.appendChild(el('p', line(f), 'muted'));
+      if (f.action === 'leave' && all.families[f.workspace_id] && counts(c, all.families[f.workspace_id])) warn = true;
+      if (f.action === 'blocked') transfer(c, f);
+      fam.appendChild(c); });
+    if (!summary.families || summary.families.length === 0) fam.appendChild(el('p', 'You\'re not in any family.', 'muted'));
+    var left = $('left'); left.replaceChildren();
+    var lc = el('div', null, 'card'); lc.appendChild(el('strong', 'Families you\'ve already left'));
+    if (counts(lc, all.left)) warn = true;
+    if (lc.childNodes.length > 1) left.appendChild(lc);
+    $('shared-warning').hidden = !warn || !!summary.blocked;
+    $('what').hidden = !!summary.blocked;
+    $('confirm-box').hidden = !!summary.blocked;
+    if (summary.blocked) return;
+    check();
+  }
+
+  function check() {
+    var ok = !summary.blocked && $('word').value.trim().toUpperCase() === 'DELETE';
+    $('delete').disabled = !ok;
+  }
+  $('word').oninput = check;
+
+  function finish(r) {
+    if (r.error) return friendly(r.error, 'Couldn\'t delete the account right now. Try again.').then(function (t) {
+      var status = r.error.context && r.error.context.status;
+      if (status === 401) { restart('Confirm again that the account is yours: ask for another code.'); return; }
+      say(t);
+      if (status === 409 || status === 400) { $('word').value = ''; return load(); }
+      if (summary) check();
+    });
+    if (r.data && r.data.status === 'deleted') { sb.auth.signOut({ scope: 'local' }); show('step-done'); say(''); return; }
+    show('step-resume'); say(SERVER[r.data && r.data.message] || 'The deletion has started and isn\'t finished yet.');
+  }
+
+  $('delete').onclick = function () {
+    if (!window.confirm('Delete your account? Your account and everything you added, including shared items and photos, will be deleted. This can\'t be undone.')) return;
+    $('delete').disabled = true; say('');
+    sb.functions.invoke('excluir-conta', { body: { action: 'delete', mode: 'delete_all', fingerprint: summary.delete_all.fingerprint } }).then(finish);
+  };
+
+  $('resume').onclick = function () {
+    $('resume').disabled = true; say('');
+    sb.functions.invoke('excluir-conta', { body: { action: 'resume' } }).then(function (r) { $('resume').disabled = false; return finish(r); });
+  };
+})();
+</script>
+</main>
+</body>
+</html>
